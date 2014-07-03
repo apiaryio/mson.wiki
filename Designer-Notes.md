@@ -8,7 +8,7 @@
     - 4
 ```
 
-~Possible future~ abbreviated syntax:
+Abbreviated syntax:
 
 ```
 - tags: 1, 2, 3, 4 (array)
