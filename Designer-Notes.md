@@ -1,3 +1,13 @@
+## Value Data Types
+MSON recognize following primitive data types:
+
+- array
+- boolean
+- number
+- null (undefined)
+- object
+- string
+
 ## Property Names
 
 Property names with reserved characters MUST to be back tick - escaped (`` ` ``).
