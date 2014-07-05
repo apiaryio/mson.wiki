@@ -1,4 +1,13 @@
-### Arrays and Example values
+## Property Names
+
+Property names with reserved characters MUST to be back tick - escaped (`` ` ``).
+
+#### Reserved Characters
+
+`:`, `(`,`)`, `<`, `>`, `[`, `]`, `_`, `*`, `` ` `` 
+
+
+## Arrays and Example values
 
 ```
 - tags (array)
@@ -14,7 +23,7 @@ Abbreviated syntax:
 - tags: 1, 2, 3, 4 (array)
 ```
 
-### Arrays and Element types
+## Arrays and Element types
 
 ```
 - tags (array)
