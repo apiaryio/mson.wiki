@@ -14,7 +14,7 @@ Property names with reserved characters MUST to be back tick - escaped (`` ` ``)
 
 #### Reserved Characters
 
-`:`, `(`,`)`, `<`, `>`, `[`, `]`, `_`, `*`, `` ` `` 
+`:`, `(`,`)`, `<`, `>`, `[`, `]`, `_`, `*`, `-`, `` ` `` 
 
 
 ## Arrays and Example values
