@@ -16,23 +16,6 @@ Property names with reserved characters MUST to be back tick - escaped (`` ` ``)
 
 `:`, `(`,`)`, `<`, `>`, `[`, `]`, `_`, `*`, `-`, `` ` `` 
 
-
-## Arrays and Example values
-
-```
-- tags (array)
-    - 1
-    - 2
-    - 3
-    - 4
-```
-
-Abbreviated syntax:
-
-```
-- tags: 1, 2, 3, 4 (array)
-```
-
 ## Arrays and Element types
 
 ```
