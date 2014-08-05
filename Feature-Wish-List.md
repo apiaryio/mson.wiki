@@ -1,2 +1,2 @@
-- [ ] Referencing MSON within an MSON
+- [x] Referencing MSON within an MSON
 - [ ] Multiline Values ([ref](https://github.com/apiaryio/api-blueprint/issues/75#issuecomment-40285153))
