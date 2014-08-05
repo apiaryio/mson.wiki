@@ -1,13 +1,3 @@
-## Value Data Types
-MSON recognize following primitive data types:
-
-- array
-- boolean
-- number
-- null (undefined)
-- object
-- string
-
 ## Property Names
 
 Property names with reserved characters MUST to be back tick - escaped (`` ` ``).
@@ -15,16 +5,3 @@ Property names with reserved characters MUST to be back tick - escaped (`` ` ``)
 #### Reserved Characters
 
 `:`, `(`,`)`, `<`, `>`, `[`, `]`, `_`, `*`, `-`, `` ` `` 
-
-## Arrays and Element types
-
-```
-- tags (array)
-    - (number)
-```
-
-**Possible future** abbreviated syntax:
-
-```
-- tags (array: number)
-```
