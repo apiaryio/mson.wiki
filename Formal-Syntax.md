@@ -93,6 +93,7 @@ Type annotation explicitly specifies the type of an MSON instance.
 _Type Annotation_ → `(`_[Type Attributes List]()_ _[opt]_`,` _[Type Specifications List]()_`)`
 
 _Type Specifications List_ →  _[Type Specification]()_ | _[Type Specification]()_`,` _[Type Specifications List]()_
+
 _Type Specification_ → _[Type Name]()_`:` _[Type Specifications List]()_ _[opt]_ 
 
 ## Type Attributes List
