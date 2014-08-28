@@ -44,11 +44,11 @@ Element of a compound type.
 
 _Element_ → _[Array Element]()_ | _[Property Element]()_ | _[Choice Element]()_ | _[Mixin]()_
 
-_Array Element_ → `-` _[Type Instance]()_
+_Array Element_ → _[Type Instance]()_
 
-_Property Element_ → `-` _[Property Name]()_ `:` _[Type Instance]()_ _[opt]_
+_Property Element_ → _[Property Name]()_ `:` _[Type Instance]()_ _[opt]_
 
-_Choice Element_ → `-` _[Type Instance]()_
+_Choice Element_ → _[Type Instance]()_
 
 ### Type Instance
 Define an instance of a type. 
@@ -59,17 +59,16 @@ _Type Instance_ → _[Value]()_ _[opt]_ _[Type Annotation]()_ _[opt]_ `-` _[Desc
 
 _[Additional Description]()_ _[opt]_
 
-_[Element 1]()_ _[opt]_
+`- Elements` | `Properties` | `Choices` _[opt]_
 
-.
+`    -` _[Element 1]()_ _[opt]_
 
-.
+`    -` ...
 
-.
+`    -` _[Element N]()_ _[opt]_
 
-_[Element N]()_ _[opt]_
+_[Validations]()_ _[opt]_ _– to be decided_
 
-TBD: _[Validations]()_ _[opt]_
 
 ### Value
 Based on the _Type Instance_ the _Value_ syntax is:
@@ -132,17 +131,15 @@ _Named Type Definition_ → `#` _[Type Name]()_ `(`_[Type Annotation]()_`)`
 
 _[Type Description]()_ _[opt]_
 
-_[Element 1]()_ _[opt]_
+`## Elements` | `Properties` | `Choices` _[opt]_
 
-.
+`-` _[Element 1]()_ _[opt]_
 
-.
+`-` ...
 
-.
+`-` _[Element N]()_ _[opt]_
 
-_[Element N]()_ _[opt]_
-
-TBD: _[Validations]()_ _[opt]_
+_[Validations]()_ _[opt]_ _– to be decided_
 
 ## Reserved Characters & Keywords
 When using following characters or keywords in an _Instance Name_, _Literal Value_ or _Type Name_ the name or literal MUST be enclosed in backticks `` ` ``.
