@@ -1,11 +1,21 @@
 > **Note:** This document is Work in Progress
 
----
 
-# MSON 
+# MSON Language Reference
 Markdown Syntax for Object Notation is a plain text syntax for describing and validation of data structures. 
 
-In MSON, data structures are described as compound types. Their elements can be instances of other types.
+In MSON, data structures are described as compound types. Elements of these compound types can be themselves instances of other types.
+
+## How to Read the Grammar
+- An arrow (→) is used to mark grammar productions and can be read as "can consist of".
+- Syntactic categories are indicated by _italic_ text
+- Literal words and punctuactions are indicated by a `code span`
+- Alternative grammar productions are separated by vertical bars (|)
+- Optional syntactic categories are marked by _[italic text in square brackets]_
+- Grammar production can span several lines, grammar production ends at another grammar production and / or end of paragraph.
+
+## Markdown Syntax
+Note this reference is using ATX-style headers (#) and hyphens-style lists (-) exclusively. However you MAY use Setext-style headers and / or asterisk (*) or pluses (+) style list if you prefer.
 
 ## Types
 
@@ -42,9 +52,9 @@ In MSON, data structures are described as compound types. Their elements can be 
 ## Element
 Element of a compound type. 
 
-_Element_ → _[Array Element]()_ | _[Property Element]()_ | _[Choice Element]()_ | _[Mixin]()_
+_Element_ → _[Item Element]()_ | _[Property Element]()_ | _[Choice Element]()_ | _[Mixin Element]()_
 
-_Array Element_ → _[Type Instance]()_
+_Item Element_ → _[Type Instance]()_
 
 _Property Element_ → _[Property Name]()_ `:` _[Type Instance]()_ _[opt]_
 
@@ -53,22 +63,15 @@ _Choice Element_ → _[Type Instance]()_
 ### Type Instance
 Define an instance of a type. 
 
-A _Type Instance_ definition MUST include _Value_ or _Type Annotation_. A _Type Instances_ of the `Object` or `Choice` base types MUST NOT specify a value.  A _Value_ of an instance of unspecified type MAY imply the type of the instance.
+A _Type Instance_ definition MUST include _Value_ or _Type Annotation_. A _Type Instances_ of the `Object` or `Choice` base type MUST NOT specify a value.  A _Value_ of an instance of unspecified type MAY imply the type of the instance.
 
 _Type Instance_ → _[Value]()_ _[opt]_ _[Type Annotation]()_ _[opt]_ `-` _[Description]()_ _[opt]_
 
 _[Additional Description]()_ _[opt]_
 
-`- Elements` | `Properties` | `Choices` _[opt]_
-
-`    -` _[Element 1]()_ _[opt]_
-
-`    -` ...
-
-`    -` _[Element N]()_ _[opt]_
+_[Instance Elements]()_ _[opt]_
 
 _[Validations]()_ _[opt]_ _– to be decided_
-
 
 ### Value
 Based on the _Type Instance_ the _Value_ syntax is:
@@ -112,41 +115,54 @@ The description MAY contain any Markdown-formatted discussion.
 ### Additional Description
 The additional description MAY contain any Markdown-formatted discussion.
 
-If compoud type _Elements_ follow an additional description they MUST be nested further under:
+### Instance Elements
+Define elements of a compound type instance. If preceded by an _Additional Description_ the _Instance Elements_ MUST start with _Instance Elements Delimiter_. The _Instance Elements Delimiter_ MUST be nested one additional list level under the parent's _Named Type Definition_.
 
-- `Elements` list item for `Array` instance type
-- `Choices` list item for `Choice` instance type
-- `Properties` list item for `Object` instance type
+_Instance Elements_ → _[Instance Elements Delimiter]()_ _[opt]_ 
 
-### Mixin
-Mixin is a special type of _Element_ that adds _Elements_ from another compound type to the parent's _Elements_. The source and destination MUST be of the same compound type.
+_[Elements List]()_
 
-_Mixin_ → `- Include` _[Type Name]()_
+_Instance Elements Delimiter_ → `- Elements` | `Properties` | `Choices` _[opt]_  
 
+_Elements List_ → 
+
+`-` _[Element]()_
+
+_[Elements List]()_ _[opt]_
+
+### Mixin Element
+Mixin Element is a special type of _Element_ that adds _Elements_ from another compound type to the parent's _Elements_. The source and destination MUST be of the same compound type.
+
+_Mixin Element_ → `- Include` _[Type Name]()_
 
 ## Named Type Definition
 Define a new named type based on an existing type.
 
-_Named Type Definition_ → `#` _[Type Name]()_ `(`_[Type Annotation]()_`)`
+_Named Type Definition_ → `#` _[New Type Name]()_ `(`_[Type Annotation]()_`)`
 
-_[Type Description]()_ _[opt]_
+_[Description]()_ _[opt]_
 
-`## Elements` | `Properties` | `Choices` _[opt]_
-
-`-` _[Element 1]()_ _[opt]_
-
-`-` ...
-
-`-` _[Element N]()_ _[opt]_
+_[Named Type Elements]()_ _[opt]_
 
 _[Validations]()_ _[opt]_ _– to be decided_
+
+_New Type Name_ → _[Type Name]()_
+
+### Named Type Elements
+Define elements of a compound type instance. If preceded by an _Description_ the _Named Type Elements_ MUST start with _Named Type Elements Delimiter_. The _Named Type Elements Delimiter_ SHOULD be nested one additional header level under the parent's _Type Instance_. _Elements_ MUST be nested one additional level under the _Named Type Elements Delimiter_ if present otherwise one additional level under the parent's _Type Instance_.
+
+_Instance Elements_ → _[Named Type Elements Delimiter]()_ _[opt]_ 
+
+_[Elements List]()_
+
+_Named Type Elements Delimiter_ → `## Elements` | `Properties` | `Choices` _[opt]_
 
 ## Reserved Characters & Keywords
 When using following characters or keywords in an _Instance Name_, _Literal Value_ or _Type Name_ the name or literal MUST be enclosed in backticks `` ` ``.
 
 ### Characters
 
-`:`, `(`,`)`, `<`, `>`, `{`, `}`, `[`, `]`, `_`, `*`, `-`, `` ` `` 
+`:`, `(`,`)`, `<`, `>`, `{`, `}`, `[`, `]`, `_`, `*`, `-`, `+`, `` ` `` 
 
 ### Keywords 
 
