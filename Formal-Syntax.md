@@ -2,7 +2,6 @@
 
 ---
 
-
 # MSON 
 Markdown Syntax for Object Notation is a plain text syntax for describing and validation of data structures. 
 
@@ -61,9 +60,13 @@ _Type Instance_ → _[Value]()_ _[opt]_ _[Type Annotation]()_ _[opt]_ `-` _[Desc
 _[Additional Description]()_ _[opt]_
 
 _[Element 1]()_ _[opt]_
+
 .
+
 .
+
 .
+
 _[Element N]()_ _[opt]_
 
 TBD: _[Validations]()_ _[opt]_
@@ -127,12 +130,16 @@ Define a new named type based on an existing type.
 
 _Named Type Definition_ → `#` _[Type Name]()_ `(`_[Type Annotation]()_`)`
 
-_[Additional Description]()_ _[opt]_
+_[Type Description]()_ _[opt]_
 
 _[Element 1]()_ _[opt]_
+
 .
+
 .
+
 .
+
 _[Element N]()_ _[opt]_
 
 TBD: _[Validations]()_ _[opt]_
