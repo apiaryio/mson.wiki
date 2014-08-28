@@ -56,6 +56,7 @@ To be decided.
 Define a new named type based on an existing type.
 
 _Type Definition_ → `#` _[Type Name]()_ `(`_[Base Type Annotation]()_`)`
+
 _Base Type Annotation_ → _[Type Annotation]()_
 
 ### Additional Description
@@ -130,6 +131,3 @@ Note keywords are case insensitive.
 Following keywords are reserved for future use:
 
 `Trait`, `Traits`, `Parameter`, `Parameters`, `Attribute`, `Attributes`, `Filter`, `Validation`
-
-
-
